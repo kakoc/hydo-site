@@ -1,0 +1,15 @@
+---
+// The frame of the blog and the 404 page.
+import Base from "./Base.astro";
+import "../styles/pages.css";
+
+type Props = Parameters<typeof Base>[0];
+const props = Astro.props;
+---
+<Base {...props}>
+  <main class="page">
+    <div class="wrap">
+      <slot />
+    </div>
+  </main>
+</Base>

@@ -1,0 +1,66 @@
+/* The blog and the 404 page: the home page's look, with a readable text width. */
+.page { padding: 28px 0 72px; }
+@media (min-width: 720px) { .page { padding: 40px 0 96px; } }
+.page-title {
+  font: 700 clamp(36px, 4.4vw, 56px)/1.05 var(--display);
+  letter-spacing: -0.04em;
+  margin: 0 0 14px;
+  text-wrap: balance;
+}
+.page-lead { color: var(--muted); font-size: 18px; max-width: 680px; margin: 0; }
+.narrow { max-width: 720px; }
+
+/* The list of posts */
+.posts { list-style: none; margin: 40px 0 0; padding: 0; display: grid; gap: 12px; }
+.posts a {
+  display: block; padding: 20px 22px; border-radius: 14px;
+  background: var(--surface); border: 1px solid var(--line);
+  color: var(--ink); text-decoration: none;
+  transition: border-color .15s ease, transform .15s ease;
+}
+.posts a:hover { border-color: var(--broken); transform: translateY(-2px); }
+.posts h2 { font-size: clamp(22px, 2.6vw, 28px); margin: 0 0 6px; }
+.posts p { margin: 0; color: var(--muted); }
+.meta { display: block; color: var(--faint); font-size: 14px; margin: 0 0 8px; }
+.draft-tag {
+  display: inline-block; margin-left: 8px; padding: 2px 8px; border-radius: 6px;
+  background: var(--surface-2); border: 1px solid var(--line); color: var(--crash);
+  font: 600 12px/1.4 var(--text); vertical-align: middle;
+}
+.empty {
+  margin: 40px 0 0; padding: 22px; border-radius: 14px;
+  background: var(--surface); border: 1px solid var(--line); color: var(--muted);
+}
+.back { display: inline-block; margin: 0 0 28px; font-size: 15px; }
+
+/* A post's text */
+.prose { max-width: 680px; font-size: 17px; line-height: 1.7; }
+.prose > :first-child { margin-top: 0; }
+.prose h2 { font-size: clamp(24px, 3vw, 30px); margin: 48px 0 12px; }
+.prose h3 { font: 700 21px/1.25 var(--display); margin: 36px 0 10px; }
+.prose p, .prose ul, .prose ol, .prose blockquote, .prose pre, .prose table { margin: 0 0 20px; }
+.prose ul, .prose ol { padding-left: 1.3em; }
+.prose li + li { margin-top: 6px; }
+.prose img, .prose video { max-width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); }
+.prose blockquote { margin-left: 0; padding: 2px 0 2px 18px; border-left: 3px solid var(--line); color: var(--muted); }
+.prose hr { border: 0; border-top: 1px solid var(--line); margin: 40px 0; }
+.prose :not(pre) > code {
+  background: var(--code-bg); border: 1px solid var(--line); border-radius: 6px; padding: 1px 6px;
+}
+.prose pre {
+  background: var(--code-bg); border: 1px solid var(--line); border-radius: 12px;
+  padding: 14px 16px; overflow-x: auto; scrollbar-width: none;
+  font: 400 14px/1.65 var(--mono); color: var(--ink);
+}
+.prose pre::-webkit-scrollbar { display: none; }
+.prose pre code { font: inherit; }
+.prose table { border-collapse: collapse; width: 100%; font-size: 15px; display: block; overflow-x: auto; }
+.prose th, .prose td { border: 1px solid var(--line); padding: 8px 12px; text-align: left; }
+.prose th { background: var(--surface); }
+
+/* The 404 page */
+.lost-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+
+/* A short page keeps its footer at the bottom of the window. */
+body { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; }
+body > .page { flex: 1 0 auto; }

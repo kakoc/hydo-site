@@ -1,0 +1,30 @@
+---
+import { render } from "astro:content";
+import Page from "../../layouts/Page.astro";
+import { posts, formatDate, type Post } from "../../lib/posts";
+
+export async function getStaticPaths() {
+  return (await posts()).map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props as { post: Post };
+const { Content } = await render(post);
+---
+<Page
+  title={`${post.data.title} | hydo`}
+  description={post.data.description}
+  ogTitle={post.data.title}
+  ogType="article"
+>
+  <article class="narrow">
+    <a class="back" href="/blog/">All posts</a>
+    <time class="meta" datetime={post.data.date.toISOString().slice(0, 10)}>
+      {formatDate(post.data.date)}
+      {post.data.draft && <span class="draft-tag">Draft</span>}
+    </time>
+    <h1 class="page-title">{post.data.title}</h1>
+    <div class="prose">
+      <Content />
+    </div>
+  </article>
+</Page>
