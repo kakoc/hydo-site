@@ -1,0 +1,9 @@
+// Cloudflare Workers: serve the static site that `npm run build` writes to dist/.
+{
+  "name": "hydo-site",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  }
+}
