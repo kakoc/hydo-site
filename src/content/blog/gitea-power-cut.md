@@ -2,7 +2,7 @@
 title: "A power cut erased a repository Gitea had just created"
 date: 2026-11-30
 description: "Gitea said the repository was created. Twenty seconds later the power went out, and the repository could never be read again."
-draft: true
+draft: false
 ---
 
 You create a repository in Gitea. Gitea says it's done, shows the README, lists the first commit. Twenty seconds later the server loses power. After the restart the repository is still in the list, but it's gone for good: "The Git data underlying this repository cannot be read".
